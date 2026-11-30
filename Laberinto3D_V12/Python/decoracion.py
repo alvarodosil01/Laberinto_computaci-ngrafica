@@ -4,7 +4,7 @@ import random
 
 from OpenGL.GL import *
 
-from configuracion import ALTURA_PARED, BASE, RADIO_DECORACION
+from configuracion import ALTURA_PARED, ANCHO_PASILLO, BASE, RADIO_DECORACION
 from geometria import caras_expuestas
 from modelo import Modelo
 
@@ -68,6 +68,10 @@ class Decoracion:
                 margen = .24 if tipo == 3 else .26
                 altos.append((c - margen * nx, f - margen * nz))
         self.antorchas = self._reservar_caras(caras, 3 * (e + 4), azar, partida.salida, 2.8, altos)
+        # Caras interiores de las jambas, con el soporte por delante de las hojas.
+        f, c = partida.salida
+        self.antorchas.extend(((f - .40, c - 1, 1, 0),
+                               (f - .40, c + ANCHO_PASILLO, -1, 0)))
         self.adornos_muro = []
         for i, (f, c, nx, nz) in enumerate(partida.rincones):
             paredes = ((f - nz, c, 0, nz), (f, c - nx, nx, 0))

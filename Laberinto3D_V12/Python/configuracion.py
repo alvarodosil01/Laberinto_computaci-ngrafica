@@ -38,7 +38,7 @@ ANTORCHA_COLOR = (1.0, 0.55, 0.20)
 ANTORCHA_INTENSIDAD = 0.9             # Tenue: una llama no ilumina como una lámpara.
 ANTORCHA_ATENUACION = (0.5, 0.5)      # Lineal y cuadrática.
 
-PUERTA_VELOCIDAD = 60.0  # Grados por segundo.
+PUERTA_VELOCIDAD = 90 / 3.5  # Grados por segundo: 3,5 s para abrir las hojas.
 VELOCIDAD_JUGADOR = 2.8
 RADIO_JUGADOR = 0.18
 

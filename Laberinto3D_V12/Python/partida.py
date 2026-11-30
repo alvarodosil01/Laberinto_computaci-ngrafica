@@ -47,7 +47,7 @@ class Partida:
         self.t_final = None
         self.t_pausa = None
         self.terminada = False
-        if not self.esferas:                     # Sin esferas que recoger la puerta nace abierta.
+        if not self.esferas:                     # Sin llaves, la puerta empieza desbloqueada.
             self.puerta.desbloquear()
 
     # ---- consultas ----
@@ -151,12 +151,19 @@ class Partida:
                     self.puerta.desbloquear()
                     for celda in celdas_puerta(self.salida):
                         self.exploracion.revelar_celda(celda)
-                    eventos.append('puerta')
-        if self.exploracion.revelar_desde(self.celda_jugador):
+        fila, columna = self.celda_jugador
+        fila_salida, columna_salida = self.salida
+        # Solo cuentan las filas del pasillo que desembocan en las hojas.
+        if (self.puerta.estado == Puerta.DESBLOQUEADA
+                and fila_salida - ANCHO_PASILLO <= fila < fila_salida
+                and columna_salida <= columna < columna_salida + ANCHO_PASILLO):
+            self.puerta.abrir()
+            eventos.append('puerta')
+        if self.exploracion.revelar_desde((fila, columna)):
             eventos.append('explorado')
         # La victoria cuenta cuando el jugador ya ha pasado al otro lado de las hojas.
         if (not self.puerta.solida and self.z - RADIO_JUGADOR > self.puerta.z + 0.05
-                and self.celda_jugador in celdas_puerta(self.salida)):
+                and (fila, columna) in celdas_puerta(self.salida)):
             self.terminada = True
             self.t_final = self._reloj()
             eventos.append('salida')

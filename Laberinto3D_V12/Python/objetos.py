@@ -28,8 +28,8 @@ class Esfera:
 
 
 class Puerta:
-    """Dos hojas con bisagras: cerrada, abriendo (0 a 90 grados) y abierta."""
-    CERRADA, ABRIENDO, ABIERTA = 'cerrada', 'abriendo', 'abierta'
+    """Dos hojas con bisagras que esperan al jugador después del desbloqueo."""
+    CERRADA, DESBLOQUEADA, ABRIENDO, ABIERTA = 'cerrada', 'desbloqueada', 'abriendo', 'abierta'
     ALTURA = ALTURA_PARED / max(1, round(ALTURA_PARED / ALTURA_PUERTA))   # Hojas iguales que llenan el muro.
 
     def __init__(self, celda):
@@ -52,6 +52,10 @@ class Puerta:
 
     def desbloquear(self):
         if self.estado == self.CERRADA:
+            self.estado = self.DESBLOQUEADA
+
+    def abrir(self):
+        if self.estado == self.DESBLOQUEADA:
             self.estado = self.ABRIENDO
 
     def actualizar(self, dt):
